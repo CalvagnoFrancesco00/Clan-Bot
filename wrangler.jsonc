@@ -1,0 +1,36 @@
+{
+  // Nome del Worker: deve essere IDENTICO a quello nella dashboard di Cloudflare.
+  // Il tuo indirizzo è bottest.calvagno-roma1927.workers.dev, quindi il nome è "bottest".
+  "name": "bottest",
+
+  // Il file del bot, nella stessa cartella di questo file
+  "main": "bot-clan.js",
+  "compatibility_date": "2026-12-01",
+
+  // Lascia l'indirizzo *.workers.dev attivo (serve per /setup, /app e il webhook di Telegram)
+  "workers_dev": true,
+
+  // Non cancella le variabili impostate a mano nella dashboard.
+  // I secret (COC_TOKEN, TG_BOT_TOKEN, TG_CHAT_ID) restano comunque: non vanno scritti qui.
+  "keep_vars": true,
+
+  // Controllo automatico ogni 5 minuti: guerra, CWL, Capitale, donatori, movimenti, taccuino.
+  // Deve restare */5: il bot conta i passaggi ogni 5 minuti.
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+
+  // Memoria del bot (storico, scudi, movimenti, profili verificati, taccuino).
+  // Incolla l'ID del KV "storico-clan": Cloudflare → Storage & Databases → KV → storico-clan → ID.
+  "kv_namespaces": [
+    {
+      "binding": "STORICO",
+      "id": "f04d816693a7409f9adb690c9212d148"
+    }
+  ],
+
+  // Log degli errori visibili nella dashboard (scheda Observability del Worker)
+  "observability": {
+    "enabled": true
+  }
+}
